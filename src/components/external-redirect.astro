@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../i18n/config';
+
+interface Props {
+	to: string;
+	locale: Locale;
+	title: string;
+}
+
+const { to, locale, title } = Astro.props;
+
+const copy: Record<Locale, string> = {
+	ko: '잠시 후 이동합니다. 자동으로 이동하지 않으면 아래 링크를 눌러주세요.',
+	en: 'Redirecting. If you are not redirected automatically, follow the link below.',
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`0;url=${to}`} />
+		<title>{title}</title>
+		<script is:inline define:vars={{ to }}>window.location.replace(to);</script>
+	</head>
+	<body>
+		<p>{copy[locale]}</p>
+		<p><a href={to}>{to}</a></p>
+	</body>
+</html>
