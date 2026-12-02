@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /photos
 Disallow: /en/photos
+Disallow: /photos-upload
+Disallow: /en/photos-upload
 
 Sitemap: https://2026.fossforall.org/sitemap.xml

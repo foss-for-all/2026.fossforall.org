@@ -2,6 +2,7 @@ export const site = {
 	url: 'https://2026.fossforall.org',
 	ticketUrl: 'https://ticketa.co/event/ytbqha4p',
 	photosUrl: 'https://photos.seoulsaram.org/s/fossforall-2026',
+	photosUploadUrl: 'https://photos.seoulsaram.org/upload/s/fossforall-2026-inbox',
 	socialImage: '/f4ac26-centerfield.png',
 	socialImageWidth: 1200,
 	socialImageHeight: 630,
