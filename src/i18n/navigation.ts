@@ -38,7 +38,15 @@ export type NavigationItem = NavigationLink | NavigationGroup;
 
 const navigation = {
 	ko: [
-		{ type: 'link', key: 'about', label: '소개', path: 'about' },
+		{
+			type: 'group',
+			key: 'about',
+			label: '소개',
+			items: [
+				{ type: 'link', key: 'about', label: '컨퍼런스 소개', path: 'about' },
+				{ type: 'link', key: 'team', label: '준비한 사람들', path: 'team' },
+			],
+		},
 		{
 			type: 'group',
 			key: 'attend',
@@ -62,6 +70,7 @@ const navigation = {
 				{ type: 'link', key: 'sessions', label: '세션 목록', path: 'sessions' },
 				{ type: 'link', key: 'live-translation', label: '동시통역', path: 'live-translation' },
 				{ type: 'link', key: 'poster-session', label: '포스터 세션', path: 'poster-session' },
+				{ type: 'link', key: 'photos', label: '사진', path: 'photos' },
 			],
 		},
 		{
@@ -70,6 +79,7 @@ const navigation = {
 			label: '후원사 & 개인후원',
 			items: [
 				{ type: 'link', key: 'sponsors', label: '후원사', path: 'sponsors' },
+				{ type: 'link', key: 'patrons', label: '개인후원', path: 'patrons' },
 				{ type: 'link', key: 'become-a-sponsor', label: '후원사로 참여하기', path: 'become-a-sponsor' },
 			],
 		},
@@ -82,7 +92,15 @@ const navigation = {
 		},
 	],
 	en: [
-		{ type: 'link', key: 'about', label: 'About', path: 'about' },
+		{
+			type: 'group',
+			key: 'about',
+			label: 'About',
+			items: [
+				{ type: 'link', key: 'about', label: 'About the Conference', path: 'about' },
+				{ type: 'link', key: 'team', label: 'Team', path: 'team' },
+			],
+		},
 		{
 			type: 'group',
 			key: 'attend',
@@ -106,6 +124,7 @@ const navigation = {
 				{ type: 'link', key: 'sessions', label: 'Sessions', path: 'sessions' },
 				{ type: 'link', key: 'live-translation', label: 'Live translation', path: 'live-translation' },
 				{ type: 'link', key: 'poster-session', label: 'Poster session', path: 'poster-session' },
+				{ type: 'link', key: 'photos', label: 'Photos', path: 'photos' },
 			],
 		},
 		{
@@ -114,6 +133,7 @@ const navigation = {
 			label: 'Sponsors & Patrons',
 			items: [
 				{ type: 'link', key: 'sponsors', label: 'Our sponsors', path: 'sponsors' },
+				{ type: 'link', key: 'patrons', label: 'Patrons', path: 'patrons' },
 				{ type: 'link', key: 'become-a-sponsor', label: 'Become a sponsor', path: 'become-a-sponsor' },
 			],
 		},

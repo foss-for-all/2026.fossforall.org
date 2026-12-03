@@ -1,0 +1,12 @@
+---
+import { patrons } from '../data/patrons';
+---
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+	{patrons.map((patron) => (
+		<div class="flex flex-col gap-1 rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
+			<div class="text-lg font-semibold tracking-tight">{patron.name}</div>
+			<div class="text-sm text-muted-foreground">{patron.affiliation}</div>
+		</div>
+	))}
+</div>
