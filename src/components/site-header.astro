@@ -2,7 +2,6 @@
 import F4ALineArt from '../assets/f4a_line_art.svg';
 import { DesktopNav } from './desktop-nav';
 import { MobileNav } from './mobile-nav';
-import { RegisterNavButton } from './register-nav-button';
 import { ThemeToggle } from './theme-toggle';
 import type { Locale } from '../i18n/config';
 import type { NavigationItem } from '../i18n/navigation';
@@ -16,7 +15,6 @@ interface Props {
 		headerTitle: string;
 		siteName: string;
 		eventSummary: string;
-		register: string;
 		openNavigation: string;
 		closeNavigation: string;
 		language: string;
@@ -80,12 +78,10 @@ const themeLabels = {
 					items={navItems}
 					title={labels.siteName}
 					description={labels.eventSummary}
-					registerLabel={labels.register}
 					openLabel={labels.openNavigation}
 					closeLabel={labels.closeNavigation}
 				/>
 			</div>
-			<RegisterNavButton client:load label={labels.register} />
 		</div>
 	</div>
 </header>

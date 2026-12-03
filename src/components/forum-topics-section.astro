@@ -17,16 +17,28 @@ interface Props {
 interface DiscourseTopic {
 	id: number;
 	title: string;
+	fancy_title?: string;
 	slug: string;
 	created_at: string;
 }
 
+function decodeTitle(text: string): string {
+	return text
+		.replace(/<[^>]*>/g, '')
+		.replace(/&amp;/g, '&')
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>')
+		.replace(/&quot;/g, '"')
+		.replace(/&#39;/g, "'");
+}
+
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const localeQuery = locale === 'en' ? '?tl=en' : '';
 let forumTopics: DiscourseTopic[] = [];
 
 try {
-	const response = await fetch(discourse.newsFeedUrl);
+	const response = await fetch(`${discourse.newsFeedUrl}${localeQuery}`);
 
 	if (response.ok) {
 		const forumFeed = await response.json();
@@ -56,7 +68,7 @@ const dateFormatter = new Intl.DateTimeFormat(locale === 'ko' ? 'ko-KR' : 'en-US
 					<Rss aria-hidden="true" className="size-4" />
 					{t.forum.rss}
 				</a>
-				<a class="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href={discourse.newsUrl} target="_blank" rel="noreferrer">
+				<a class="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href={`${discourse.newsUrl}${localeQuery}`} target="_blank" rel="noreferrer">
 					{t.forum.viewAll}
 				</a>
 			</div>
@@ -64,14 +76,14 @@ const dateFormatter = new Intl.DateTimeFormat(locale === 'ko' ? 'ko-KR' : 'en-US
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 			{forumTopics.map((topic) => (
-				<a class="group block h-full" href={`${discourse.baseUrl}/t/${topic.slug}/${topic.id}`} target="_blank" rel="noreferrer">
+				<a class="group block h-full" href={`${discourse.baseUrl}/t/${topic.slug}/${topic.id}${localeQuery}`} target="_blank" rel="noreferrer">
 					<Card className="h-full transition-colors group-hover:border-primary/60 group-hover:bg-card/80">
 						<CardHeader>
 							<CardDescription>
 								{dateFormatter.format(new Date(topic.created_at))}
 							</CardDescription>
 							<CardTitle className="line-clamp-3 text-xl leading-tight tracking-[-0.02em] break-keep">
-								{topic.title}
+								{locale === 'en' && topic.fancy_title ? decodeTitle(topic.fancy_title) : topic.title}
 							</CardTitle>
 						</CardHeader>
 					</Card>

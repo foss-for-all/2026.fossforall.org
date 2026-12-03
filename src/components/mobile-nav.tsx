@@ -6,19 +6,16 @@ import {
   SheetClose,
   SheetContent,
   SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { site } from "../config"
 import type { NavigationItem, NavigationLink } from "../i18n/navigation"
 
 type MobileNavProps = {
   items: NavigationItem[]
   title: string
   description: string
-  registerLabel: string
   openLabel: string
   closeLabel?: string
 }
@@ -42,7 +39,6 @@ export function MobileNav({
   items,
   title,
   description,
-  registerLabel,
   openLabel,
   closeLabel,
 }: MobileNavProps) {
@@ -75,14 +71,6 @@ export function MobileNav({
             )
           ))}
         </nav>
-
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button asChild size="lg">
-              <a href={site.ticketUrl} target="_blank" rel="noreferrer">{registerLabel}</a>
-            </Button>
-          </SheetClose>
-        </SheetFooter>
       </SheetContent>
     </Sheet>
   )
