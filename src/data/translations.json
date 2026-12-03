@@ -102,8 +102,8 @@
         "en": "From OSSCA Mentee to Apache Zeppelin Committer"
       },
       "description": {
-        "hash": "3822cb0e3f7002fd",
-        "en": "I started contributing to Apache Zeppelin in 2025 as an OSSCA (Open Source Contribution Academy) mentee. At the time, I was primarily a React frontend developer with no Angular experience. In this talk, I will walk through my journey from that first contribution to becoming an Apache Zeppelin committer and returning as an OSSCA mentor in 2026, covering how I reported and fixed follow-up issues while working on keyboard shortcuts, added E2E tests, and proposed migrating from Angular to React using micro-frontends.\n\nThis session is for developers looking to make their first open-source contribution and contributors wondering what to do after their first PR. It covers how to find approachable problems in an unfamiliar, large codebase, how to craft PRs backed by clear reproduction steps and verification evidence, and how to judge whether passing tests accurately cover real behavior.\n\nNo prior knowledge of Zeppelin or Angular is required."
+        "hash": "8eced85f7573c4de",
+        "en": "I started contributing to Apache Zeppelin in 2025 as an OSSCA (Open Source Contribution Academy) mentee. At the time, I was primarily a React frontend developer with no Angular experience. In this talk, I will walk through my journey from that first contribution to becoming an Apache Zeppelin committer, returning as an OSSCA mentor in 2026, and progressing from Committer to PMC Member, covering how I reported and fixed follow-up issues while working on keyboard shortcuts, added E2E tests, and proposed migrating from Angular to React using micro-frontends.\n\nThis session is for developers looking to make their first open-source contribution and contributors wondering what to do after their first PR. It covers how to find approachable problems in an unfamiliar, large codebase, how to craft PRs backed by clear reproduction steps and verification evidence, how to judge whether passing tests accurately cover real behavior, and how to contribute through code reviews.\n\nNo prior knowledge of Zeppelin or Angular is required."
       }
     },
     "RTPJTP": {
@@ -260,8 +260,8 @@
     },
     "WWYEW9": {
       "biography": {
-        "hash": "081ac70c9edfa006",
-        "en": "- Web frontend developer at SNOW\n- Apache Zeppelin committer\n\nhttps://github.com/voidmatcha\nhttps://www.linkedin.com/in/voidmatcha"
+        "hash": "d33a3bec63cee526",
+        "en": "- Web frontend developer at SNOW\n- Apache Zeppelin PMC Member\n\nhttps://voidmatcha.art/\nhttps://github.com/voidmatcha\nhttps://www.linkedin.com/in/voidmatcha"
       }
     },
     "XJUQFU": {

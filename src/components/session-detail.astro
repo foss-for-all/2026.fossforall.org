@@ -39,12 +39,10 @@ const meta = [
 	[labels.room, session.room],
 ].filter(([, value]) => value);
 const links = [
-	// Pretalx serves an .ics per talk once it has a slot in the released schedule.
-	[labels.calendar, session.start && session.url && `${session.url.replace(/\/$/, '')}.ics`],
-	[labels.video, session.video],
-	[labels.feedback, session.feedback],
-	[labels.pretalx, session.url],
-].filter(([, href]) => href);
+	[labels.video, session.video, 'default'],
+	[labels.feedback, session.feedback, 'outline'],
+	[labels.pretalx, session.url, 'outline'],
+].filter((item): item is [string, string, 'default' | 'outline'] => Boolean(item[1]));
 ---
 
 <SiteLayout locale={locale} path={`sessions/${session.slug}`} image={`/og/${locale}/sessions/${session.slug}.png`} title={previewTitle} description={previewDescription}>
@@ -135,11 +133,31 @@ const links = [
 			</section>
 		)}
 
+		{session.resources.length > 0 && (
+			<section class="mt-12" aria-labelledby="resources-heading">
+				<h2 id="resources-heading" class="font-heading text-2xl font-bold tracking-tight">{labels.resources}</h2>
+				<ul class="mt-4 list-disc space-y-2 pl-5">
+					{session.resources.map((item) => (
+						<li>
+							<a
+								class="font-medium text-primary underline underline-offset-4 break-keep [overflow-wrap:anywhere]"
+								href={item.url}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{item.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+
 		{links.length > 0 && (
 			<section class="mt-12" aria-labelledby="links-heading">
 				<h2 id="links-heading" class="font-heading text-2xl font-bold tracking-tight">{labels.links}</h2>
 				<div class="mt-4 flex flex-wrap gap-2">
-					{links.map(([label, href]) => <a class={cn(buttonVariants({ variant: 'outline' }))} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+					{links.map(([label, href, variant]) => <a class={cn(buttonVariants({ variant }))} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
 				</div>
 			</section>
 		)}

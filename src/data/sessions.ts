@@ -18,7 +18,7 @@ interface Submission {
 	submission_type: number;
 	track?: number | null;
 	content_locale?: string | null;
-	resources?: { resource: string; is_public?: boolean }[];
+	resources?: { resource: string; description?: string | null; is_public?: boolean }[];
 	slots?: Slot[];
 	created?: string | null;
 }
@@ -26,6 +26,7 @@ interface Speaker { code: string; name: string; biography?: string | null; avata
 interface NamedItem { id: number; name: LocalizedName }
 interface Program { submissions: Submission[]; speakers: Speaker[]; tracks: NamedItem[]; types: NamedItem[]; started: boolean; visible: Set<string> }
 export interface SessionSpeaker { code: string; slug: string; name: string; biography: string; avatar?: string; translation?: SpeakerTranslation }
+export interface SessionResource { url: string; label: string }
 export interface Session {
 	code: string;
 	slug: string;
@@ -43,6 +44,7 @@ export interface Session {
 	url?: string;
 	feedback?: string;
 	video?: string;
+	resources: SessionResource[];
 	translation?: SessionTranslation;
 }
 export interface SessionGroup { id: number; name: string; keynote: boolean; sessions: Session[] }
@@ -51,7 +53,8 @@ export interface SpeakerProfile extends SessionSpeaker { sessions: Session[] }
 export const sessionLabels = {
 	ko: {
 		title: '세션 목록', description: '컨퍼런스 세션과 발표자를 만나 보세요.',
-		feedback: '피드백 보내기', video: '영상 보기', pretalx: 'Pretalx에서 보기', calendar: '캘린더에 추가',
+		feedback: '피드백 보내기', video: '영상 보기', pretalx: 'Pretalx에서 보기',
+		resources: '발표 자료', resourceBadge: '발표 자료', videoBadge: '영상',
 		empty: '아직 공개된 세션이 없습니다. 곧 다시 확인해 주세요.',
 		unavailable: '세션 목록을 불러올 수 없습니다. Pretalx에서 프로그램을 확인해 주세요.',
 		program: 'Pretalx에서 프로그램 보기', unknownType: '세션', unknownSpeaker: '발표자 추후 공개',
@@ -68,7 +71,8 @@ export const sessionLabels = {
 	},
 	en: {
 		title: 'Sessions', description: 'Explore the conference sessions and meet our speakers.',
-		feedback: 'Give feedback', video: 'Watch video', pretalx: 'View on Pretalx', calendar: 'Add to calendar',
+		feedback: 'Give feedback', video: 'Watch video', pretalx: 'View on Pretalx',
+		resources: 'Materials', resourceBadge: 'Materials', videoBadge: 'Video',
 		empty: 'No sessions have been published yet. Check back soon.',
 		unavailable: 'The session list is currently unavailable. Please check the program on Pretalx.',
 		program: 'View program on Pretalx', unknownType: 'Session', unknownSpeaker: 'Speaker to be announced',
@@ -178,15 +182,35 @@ async function fetchPages<T>(endpoint: string): Promise<T[]> {
 	return results;
 }
 
+function parseResourceUrl(raw: string): URL | undefined {
+	try {
+		const url = new URL(raw, pretalx.baseUrl);
+		return ['https:', 'http:'].includes(url.protocol) ? url : undefined;
+	} catch { return undefined; }
+}
+
+function isVideoHost(hostname: string): boolean {
+	return hostname === 'youtu.be' || hostname === 'youtube.com' || hostname.endsWith('.youtube.com');
+}
+
 function videoUrl(resources: Submission['resources']): string | undefined {
-	return resources?.find(({ resource, is_public }) => {
-		if (is_public === false) return false;
-		try {
-			const url = new URL(resource);
-			return ['https:', 'http:'].includes(url.protocol) &&
-				(url.hostname === 'youtu.be' || url.hostname === 'youtube.com' || url.hostname.endsWith('.youtube.com'));
-		} catch { return false; }
-	})?.resource;
+	for (const item of resources ?? []) {
+		if (item.is_public === false) continue;
+		const url = parseResourceUrl(item.resource);
+		if (url && isVideoHost(url.hostname)) return url.href;
+	}
+	return undefined;
+}
+
+function sessionResources(resources: Submission['resources'], fallbackLabel: string): SessionResource[] {
+	const items: SessionResource[] = [];
+	for (const item of resources ?? []) {
+		if (item.is_public === false) continue;
+		const url = parseResourceUrl(item.resource);
+		if (!url || isVideoHost(url.hostname)) continue;
+		items.push({ url: url.href, label: item.description?.trim() || fallbackLabel });
+	}
+	return items;
 }
 
 let program: Promise<Program> | undefined;
@@ -280,6 +304,7 @@ function toSession(submission: Submission, data: Program, locale: Locale): Sessi
 		url,
 		feedback: url && data.started ? `${url}feedback/` : undefined,
 		video: videoUrl(submission.resources),
+		resources: sessionResources(submission.resources, sessionLabels[locale].resources),
 		translation: getSessionTranslation(submission.code, submission.title, body, locale),
 	};
 }
