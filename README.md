@@ -17,7 +17,7 @@ npm run preview
 Session pages (`/sessions/`, `/sessions/<code>/`, `/speakers/<code>/` and their `/en/`
 copies) and the home keynote section are built from the 2026 Pretalx event. Set
 `PRETALX_TOKEN` in your local `.env` or build environment to authenticate API requests
-(API v2). Only talks whose Pretalx page is public (featured or in a released schedule)
+(API v2). Published talks (in a released schedule) and confirmed lightning talks
 are published; speaker photos are copied into the build. Each session and speaker page
 gets a generated link preview image under `/og/`; Han characters missing from Pretendard
 are fetched from Google Fonts at build time and are left out if that fails. CI rebuilds every 6 hours and

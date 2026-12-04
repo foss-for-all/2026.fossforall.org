@@ -313,8 +313,10 @@ export async function getSessions(locale: Locale): Promise<{ groups: SessionGrou
 	try {
 		const data = await loadProgram();
 		const groups = new Map<number, SessionGroup>();
-		// Pretalx decides publication: unreleased talks stay off the site too.
-		for (const submission of data.submissions.filter(({ code }) => data.visible.has(code))) {
+		const isLightning = (submission: Submission) =>
+			typeRank(data.types.find((type) => type.id === submission.submission_type)?.name) === 2;
+		// Published talks from Pretalx plus confirmed lightning talks (which have no individual schedule slots).
+		for (const submission of data.submissions.filter((submission) => data.visible.has(submission.code) || isLightning(submission))) {
 			const session = toSession(submission, data, locale);
 			const id = submission.submission_type;
 			if (!groups.has(id)) groups.set(id, { id, name: session.type, keynote: session.keynote, sessions: [] });

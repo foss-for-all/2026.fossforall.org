@@ -32,7 +32,7 @@ const hasTranslations = groups.some((group) => group.sessions.some((session) => 
 	<div class="space-y-12">
 		{groups.map((group, index) => (
 			<>
-				{index > 0 && groups[index - 1].keynote && !group.keynote && <hr class="border-border" />}
+				{index > 0 && <hr class="border-border" />}
 				<section aria-labelledby={`session-type-${group.id}`}>
 					<h2 id={`session-type-${group.id}`} class="mb-5 font-heading text-2xl font-bold tracking-tight sm:text-3xl">{group.name}</h2>
 					<div class="grid grid-cols-1 gap-4 md:grid-cols-2">

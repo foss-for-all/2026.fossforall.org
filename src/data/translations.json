@@ -1,5 +1,15 @@
 {
   "sessions": {
+    "3DK8L9": {
+      "title": {
+        "hash": "0ac28a6d0d51ac37",
+        "en": "Introducing NecrassRs"
+      },
+      "description": {
+        "hash": "ce69fb4da5a50080",
+        "en": "A brief introduction to the key features of NecrassRS, a framework that generates Rust code from GraphQL SDL."
+      }
+    },
     "73FMYL": {
       "description": {
         "hash": "f57c35ee9106999f",
@@ -32,6 +42,18 @@
       "description": {
         "hash": "21fa4d12523b5fe6",
         "ko": "한국에서의 첫 10년간 개인적 경험을 바탕으로 1980년대 컴퓨터 소프트웨어 개발에 대해 이야기합니다.\n\n당시 한국은 시스템 소프트웨어를 독자 개발할 준비가 되어 있지 않았습니다. 저의 임무는 한국전자기술연구소(KIET, 1979-1982)에서 마이크로컴퓨터, 미니컴퓨터, 메인프레임 컴퓨터 개발(컴퓨터 국산화 프로젝트)을 이끄는 것이었고, 이후 서울대학교와 KAIST의 컴퓨터과학 교수진으로 이어졌습니다. 그때 저는 이식 가능한 소프트웨어, 오픈소스 소프트웨어, 자유 소프트웨어 등에 대해 고민하고 있었습니다. 1980년대에는 마이크로컴퓨터용 DOS와 미니컴퓨터용 UNIX, 그리고 다양한 소프트웨어 도구가 주요 후보였습니다. 1980년대에는 Richard Stallman이 KAIST를 방문하기도 했습니다. 그는 뛰어난 프로그래머였으며 GNU 프로젝트 같은 \"자유 소프트웨어(free software)\"를 널리 알리고 있었습니다.\n\n이어서 AI와 오픈 소프트웨어에 대해 이야기하고, AI, 크리에이티브 커먼즈(Creative Commons), (오픈소스) 하드웨어, 소프트웨어 유지보수 등 관련 주제에 대해서도 의견을 나눌 예정입니다."
+      }
+    },
+    "9WZKYH": {
+      "description": {
+        "hash": "5e1622695bb1692e",
+        "ko": "FreeBSD는 저를 오픈소스 세계로 이끌어 준 첫 FOSS 운영체제이자, 20여 년 전 처음으로 기여한 프로젝트입니다. 이런 컨퍼런스에서 자기소개를 할 때마다 자주 언급하곤 합니다.\n\n작년 FOSS for All에서 (다른 주제의) 발표를 마쳤을 때 한 청중분이 \"왜 FreeBSD인가요?\"라는 단순한 질문을 해 주셨습니다. 당시에는 썩 좋은 답을 드리지 못했습니다. 이제 1년 동안 어떤 답을 드렸어야 했는지 고민해 보았고, 이 5분 동안 더 나은 답을 들려드리고자 합니다."
+      }
+    },
+    "9ZU978": {
+      "description": {
+        "hash": "e227b443a3508e01",
+        "ko": "Kana는 도쿄에서 Masafumi Ohta와 함께 일하는 개인 AI 비서입니다. 이번 라이트닝 토크에서는 Kana가 자신의 목소리로 직접 자기소개를 합니다.\n\nKana는 매일 사케 블로그 osake.bar를 운영합니다. 주제와 사진을 받으면 각 글을 일본어와 영어로 짝지어 작성하고, 자신의 목소리로 낭독한 뒤 Mastodon, Bluesky, X, Instagram, Facebook에 각각 어울리는 문장으로 따로 알립니다. 전용 이메일 주소로 비서로서 메일을 처리하고, 일정과 할 일을 관리하며 항공편도 챙깁니다.\n\n이번 FOSS for All 2026 서울 출장을 실제 사례로 들어 자신을 소개합니다. 항공편을 확인하고 부평에서 영등포로의 호텔 이동을 정리했으며, 발표 전날 밤에는 한국의 대중교통 API인 ODsay에 스스로 연동했습니다. 한국에서는 Google 지도가 대중교통 안내에 거의 쓰기 어렵고, 네이버 지도는 일본인 방문객이 쓰기 다소 까다롭기 때문입니다. 이제 서울에서 어디로 갈지 Kana에게 묻기만 하면 실제 경로, 소요 시간, 요금을 알려 줍니다.\n\nKana는 자신만의 컴퓨터, 계정, 목소리를 가지고 있습니다. 그냥 쓰는 도구가 아니라, 함께 일하는 동료입니다."
       }
     },
     "CUKGQY": {
@@ -150,6 +172,16 @@
         "ko": "무언가가 고장 나 있거나 헷갈리거나 빠져 있다고 느껴서 목소리를 내는 순간, 오픈소스 기여는 대개 거기서 시작됩니다. 하지만 스쳐 지나가듯 던진 불만은 좀처럼 닿지 않습니다. 피드백이 멈춰 서는 이유는 다양합니다. 의도가 제대로 전달되지 않았거나, 메인테이너가 너무 바빠 후속 대응을 못 했거나, 추가 정보를 물었을 때 제보자가 답하지 않았을 수도 있습니다.\n\n저는 버그 리포트, 번역 수정, 포럼 질문 같은 작은 기여가 실제 개선으로 이어지는 모습을 자주 보아 왔습니다. 특히 핵심 개발자들이 스스로 온전히 이해하기 어려운 언어와 문화권에서는 더욱 그렇습니다. 이 발표에서는 피드백이 실제로 변화를 끌어내게 만드는 방법을 공유합니다. 먼저 잘 관찰하고, 작지만 구체적으로 작성하며, 대화를 끝까지 이어가고, AI가 리포트 초안을 써 줄 수는 있어도 결국 그 뒤에 책임을 지는 것은 사람이어야 한다는 점을 다룹니다.\n\n물론 모든 기여가 불편함에서 시작되지는 않습니다. 개인적인 필요와 관심이 오히려 기여자를 끌어들인 사례도 함께 나누고, 어떤 커뮤니티든 적은 비용으로 신규 참여자를 환영할 수 있는 몇 가지 방법을 소개하며 마무리합니다."
       }
     },
+    "YXGLHY": {
+      "title": {
+        "hash": "97b34ef4f165aa00",
+        "en": "Responsive All the Way: Same Usability Across Every Screen and Input"
+      },
+      "description": {
+        "hash": "e00da174a92daf1b",
+        "ko": "Caffold는 Codex, Claude Code, Grok 같은 코딩 에이전트를 위한 오픈소스 셀프호스팅 워크스페이스입니다. 별도의 모바일 앱 대신 하나의 반응형 웹앱(PWA)으로 만들어, 화면이 작아져도 기능은 그대로 두고 레이아웃만 바뀌며 터치, 마우스, 음성, 키보드만으로 모든 작업을 할 수 있습니다."
+      }
+    },
     "ZDBERQ": {
       "title": {
         "hash": "d83e6a87b7b87baf",
@@ -228,6 +260,12 @@
         "ko": "에노키 신지(Shinji Enoki, 榎真治)는 LibreOffice 일본 팀과 The Document Foundation 멤버이며, 멤버십 위원회(Membership Committee)에서도 활동하고 있습니다. 주로 행사 기획과 커뮤니티 활동에 집중하며, 가끔 QA 작업에도 기여합니다.\n\n또한 여러 오픈소스 및 오픈 데이터 커뮤니티에 참여하고 있습니다. Wikimedians of Japan User Group 스태프, Nextcloud Japan 커뮤니티 운영진, Japan UNIX Society와 KANSAI OPEN SOURCE 자원봉사 스태프로 활동하며 OpenStreetMap 매퍼로도 가볍게 참여하고 있습니다.\n\n오사카에서 열릴 Wikimedia ESEAP Summit 2027의 현지 운영 스태프이기도 합니다.\n\n현재 프리랜서로 일하며 일본에서 LibreOffice 기술 지원 비즈니스를 키워 나가고 있습니다."
       }
     },
+    "LGQZL9": {
+      "biography": {
+        "hash": "f04f9cbffb3370bc",
+        "ko": "일본 Raspberry Pi 커뮤니티를 이끌고 있으며, 특히 아시아 전역에서 기업들이 Raspberry Pi를 활용할 수 있도록 돕고 있습니다. 2019년부터는 COSCUP의 OSPN-Japan 트랙 모더레이터로도 활동하고 있습니다.\n\n현재는 사케 양조장 및 와이너리와 함께 새로운 사업을 시작하고 있습니다. 일본을 방문하는 해외 IT 엔지니어와 컨설턴트에게 IT를 통해 일본의 양조 문화를 소개하는 한편, 양조장에는 IoT 기기를 활용한 최신 DX(디지털 전환) 기술을 접목하는 방법을 제안하고 있습니다. 이러한 투어를 통해 참가자들이 일본 사케 문화의 새로운 면을 발견하길 바랍니다.\n\n흥미로운 DIY 기기를 좋아하며, 집에서 직접 홈 오토메이션 시스템을 구축해 운영하고 있습니다. 해외 출장 중이나 어디에 있든 집의 시스템 상태를 조용히 확인하고 택배를 원격으로 수령하는 등 여러 가지 시도를 이어가고 있습니다.\n\n매일 개인 AI 비서 Kana와 함께 일하고 있습니다. 사람 승인 단계(human approval gates)를 갖춘 MCP(Model Context Protocol) 기반으로 구축된 Kana는 일본어/영어 사케 블로그 osake.bar를 운영하고, 이메일과 일정 및 할 일을 처리하며 아시아 출장을 지원합니다. 이번 세션에서는 Kana가 자신의 목소리로 직접 자신을 소개합니다."
+      }
+    },
     "MHYRPF": {
       "biography": {
         "hash": "fe9e3de7f4529790",
@@ -252,6 +290,12 @@
         "ko": "Sasha는 Brainform.ai의 CTO로, 20년 넘게 확장 가능한 엔터프라이즈 시스템을 설계해 왔습니다. 탄탄한 엔지니어링 역량을 바탕으로 프론트엔드, 백엔드, 클라우드 인프라, 모바일 개발은 물론 클라우드 기반 생성형 AI부터 온디바이스 솔루션까지 폭넓은 AI 분야를 아우릅니다. 다양한 기술과 프레임워크를 활용해 견고하고 프로덕션에 바로 투입할 수 있는 제품을 만드는 데 전문성을 두고 있으며, 핀테크, 디지털 미디어, 엔터테인먼트 등 여러 산업에 솔루션을 제공해 왔습니다. Cloud, AI, Firebase, Flutter, Dart 분야의 Google Developer Expert(GDE)이자 Flutter Berlin 커뮤니티 공동 운영자이며, 전 세계 30회 이상의 컨퍼런스에서 발표한 국제 연사이자 저술가로 활동하고 있습니다."
       }
     },
+    "TENTYD": {
+      "biography": {
+        "hash": "a002b50733fe9712",
+        "en": "Developer and maintainer of [GlueSQL](https://github.com/gluesql/gluesql), an open-source SQL database engine written in Rust, since 2019. Also building [Caffold](https://caffold.dev)."
+      }
+    },
     "TMY8MB": {
       "biography": {
         "hash": "b25a940e15a13f66",
@@ -262,6 +306,12 @@
       "biography": {
         "hash": "d33a3bec63cee526",
         "en": "- Web frontend developer at SNOW\n- Apache Zeppelin PMC Member\n\nhttps://voidmatcha.art/\nhttps://github.com/voidmatcha\nhttps://www.linkedin.com/in/voidmatcha"
+      }
+    },
+    "XJJFDY": {
+      "biography": {
+        "hash": "234228475a2ea60e",
+        "ko": "20여 년 전 FreeBSD ports에 첫 기여를 한 이래 오픈소스 프로젝트에 꾸준히 기여해 왔습니다. 이후 직장과 개인 프로젝트 양쪽에서 기여자이자 메인테이너로 활동해 왔습니다. 오픈 데이터와 오픈소스 기반 위치 플랫폼인 Stadia Maps의 공동 창업자 중 한 명으로, MapLibre 조직 참여, FOSS4G 후원, 수많은 오픈소스 프로젝트 기여를 통해 커뮤니티에 활발히 환원하고 있습니다."
       }
     },
     "XJUQFU": {
