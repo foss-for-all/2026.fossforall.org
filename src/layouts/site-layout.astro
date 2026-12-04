@@ -38,12 +38,15 @@ const ogLocale = locale === 'ko' ? 'ko_KR' : 'en_US';
 const languageOptions = alternates ? getLanguageOptions(locale, path) : [];
 const korean = languageOptions.find((option) => option.locale === 'ko');
 const english = languageOptions.find((option) => option.locale === 'en');
-// Crawlers are excluded so the Korean pages stay indexable.
+const siteHost = new URL(site.url).hostname;
+// Crawlers, headless archivers, and Wayback replays are excluded so Korean pages stay indexable and archivable.
 const localeRedirect =
 	locale === 'ko' && english
 		? `try {
+				if (location.hostname !== '${siteHost}' || '_wb_wombat' in window || '__WB_pmw' in window) throw 0;
 				const stored = localStorage.getItem('locale');
-				if (stored ? stored === 'en' : !/bot|crawl|spider|yeti|daum|slurp/i.test(navigator.userAgent) &&
+				if (stored ? stored === 'en' : !navigator.webdriver &&
+					!/bot|crawl|spider|yeti|daum|slurp|archive\\.org|ia_archiver|wayback|headless/i.test(navigator.userAgent) &&
 					!navigator.languages.some((language) => /^ko\\b/i.test(language))) location.replace('${english.href}');
 			} catch {}`
 		: null;
